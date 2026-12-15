@@ -1,0 +1,90 @@
+AgriGuard Edge — third-party components, data sources and rights status
+
+ONNX Runtime Web 1.22.0
+Copyright Microsoft Corporation. MIT License. The ONNX Runtime Web license is
+included below. Flutter package notices are in assets/NOTICES.
+
+Training data attribution (the source datasets themselves are not included):
+
+1. Disease classifier source: Jain, Anand kumar (2026), “15 Crop and 45
+   Disease and Healthy Leaf Plant Disease dataset (FC45DHLPD)”, Mendeley Data,
+   Version 1, DOI: 10.17632/ph9g2cfxwm.1. Dataset page:
+   https://data.mendeley.com/datasets/ph9g2cfxwm/1
+   The Mendeley record identifies CC BY 4.0. The classifiers were
+   trained using source images; attribution is provided here. CC BY 4.0:
+   https://creativecommons.org/licenses/by/4.0/
+
+2. Disease and pest classifier source: ICAR-IASRI (2025), “Crop Disease-Pest
+   Identification Image Data Set”, Indian Council of Agricultural Research,
+   New Delhi. Dataset page:
+   https://aikosh.indiaai.gov.in/home/datasets/details/crop_disease_and_insect_pest_image_dataset_for_rice_and_maize.html
+   Governing terms: ICAR Data Use Licence, ICAR Research Data Management
+   Policy 2025: https://icar.org.in/sites/default/files/2025-10/Data%20Management.pdf
+   The licence restricts use to academic, research and non-commercial purposes,
+   is non-transferable, and prohibits distribution of the data. ICAR also
+   requires provider/source/licence attribution including DOI, URL or URI and
+   reserves third-party material. Public redistribution of these trained
+   model weights is not expressly authorized by the material reviewed.
+
+3. Pest classifier source: Wu, Xiaoping; Chi Zhan; Yukun Lai; Ming-Ming Cheng;
+   Jufeng Yang (2019), “IP102: A Large-Scale Benchmark Dataset for Insect Pest
+   Recognition”, CVPR 2019, pp. 8787–8796,
+   https://doi.org/10.1109/CVPR.2019.00899
+   Official repository and terms: https://github.com/xpwu95/IP102
+   The authors state the dataset is free for academic usage and require users
+   to contact them for other purposes. Public redistribution of resulting
+   weights for an unrestricted public app has not been authorized.
+
+4. Both classifiers initialize from TorchVision
+   MobileNet_V3_Small_Weights.IMAGENET1K_V1 (ImageNet-1K). TorchVision warns
+   that pretrained weights may have dataset-derived terms:
+   https://docs.pytorch.org/vision/stable/models.html
+   ImageNet's official access terms limit its database to non-commercial
+   research and educational purposes:
+   https://www.image-net.org/download
+   Whether these restrictions govern the fine-tuned AgriGuard weights and
+   public app use has not been determined or cleared.
+
+Additional disease training sources recorded in the project manifests
+- Rice bacterial and fungal leaf collection (2023) https://data.mendeley.com/datasets/hx6f852hw4/2
+- TARI maize collection https://zenodo.org/records/17085836
+- Rice false smut (2020) https://ijeecs.iaescore.com/index.php/IJEECS/article/view/21687
+
+Disease evaluation sources
+- Cotton SAR-CLD https://data.mendeley.com/datasets/b3jy2p6k8w/2
+- Corn Leaf Disease Collection https://data.mendeley.com/datasets/w56xxnykcc/1
+- RiceLeafBD https://data.mendeley.com/datasets/kx9rx8p2mz/1
+
+Public redistribution permission for derived ONNX weights remains unspecified.
+RIGHTS HOLD: Do not publicly distribute or host the ONNX model files until the
+rights holders/authorized dataset providers confirm in writing that public
+redistribution and the intended app use of derived weights are allowed. This
+notice records attribution and known terms; it is not a license grant or legal
+opinion. Verify the exact dataset version and source provenance before release.
+
+The static bundle contains model weights, not the original training images,
+manifests, credentials, private databases or training environment.
+
+---
+ONNX Runtime Web 1.22.0 / Microsoft
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,7 @@
+-r backend/requirements.txt
+-r ML/dataset/requirements/requirements-pretraining-pipeline.txt
+onnx==1.23.2
+onnxruntime==1.32.0
+opencv-python-headless
+py7zr
+psutil

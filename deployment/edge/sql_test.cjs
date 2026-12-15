@@ -1,0 +1,24 @@
+const {PGlite}=require('@electric-sql/pglite');
+const fs=require('fs'),assert=require('assert');
+(async()=>{
+const db=new PGlite();
+await db.exec("create role anon;create role authenticated; create schema auth; create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql as $$select current_setting('test.uid')::uuid$$;");
+await db.exec(fs.readFileSync('../supabase.sql','utf8'));
+const uid=i=>'00000000-0000-4000-8000-00000000000'+i;
+for(let i=1;i<=3;i++)await db.query('insert into auth.users values ($1)',[uid(i)]);
+const login=i=>db.exec("set role authenticated;set test.uid='"+uid(i)+"'");
+const send=i=>db.query("select submit_report($1,'560','pest','Rice','Leaf Folder',$2)",[String(i).repeat(32),String(i).repeat(64)]);
+const count=async(area='560')=>(await db.query('select regional_feed($1) as feed',[area])).rows[0].feed.alerts.length;
+await db.exec("set role anon");
+await assert.rejects(count());
+await login(1);
+await assert.rejects(db.query('select * from agri_private.events'));
+await send(1);await send(1);await send(4);
+await login(2);await send(2);
+await login(3);await send(1);assert.equal(await count(),0);
+await send(3);assert.equal(await count(),1);assert.equal(await count('110'),0);
+await db.query("select remove_report($1)",['2'.repeat(32)]);assert.equal(await count(),1);
+await db.query("select forget_reports()");assert.equal(await count(),0);
+console.log('SQL isolation, duplicate, minimum, region and withdrawal checks passed');
+await db.close();
+})().catch(e=>{console.error(e.message);process.exitCode=1});

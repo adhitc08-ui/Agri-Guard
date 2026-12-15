@@ -1,0 +1,4 @@
+storeFile=/path/to/private-upload.jks
+storePassword=REPLACE_ME
+keyAlias=upload
+keyPassword=REPLACE_ME
